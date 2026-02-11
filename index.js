@@ -1,45 +1,90 @@
 /**
- * Logique du Test de Fidélité - St Valentin
+ * Logique du Test de Fidélité avec Effets Spéciaux
  * Développé par : Fréjus MONTCHI
  */
 
 function calculerAmour() {
-    // Récupération des éléments du DOM
     const nom1 = document.getElementById('userName').value.trim();
     const nom2 = document.getElementById('partnerName').value.trim();
     const resultatDiv = document.getElementById('resultat');
 
-    // Vérification : les champs ne doivent pas être vides
     if (nom1 === "" || nom2 === "") {
-        resultatDiv.innerHTML = "<p style='color: #D72638; font-weight: bold;'>⚠️ Veuillez entrer les deux noms !</p>";
+        resultatDiv.innerHTML = "<p style='color: #D72638;'>Entrez deux noms pour voir la magie... ✨</p>";
         return;
     }
 
-    // Affichage d'un message d'attente
-    resultatDiv.innerHTML = "<p>Analyse de compatibilité en cours...</p>";
+    resultatDiv.innerHTML = "<p>Calcul des battements de cœur... ❤️</p>";
 
-    // Simulation d'un calcul (Délai de 1.5 seconde pour le suspense)
+    // Liste de tes nouveaux textes courts
+    const petitsMots = [
+        "Deux âmes, un seul cœur. ✨",
+        "L'amour est la seule réponse. ❤️",
+        "Le code ne ment jamais ! 😉",
+        "Écrit dans les étoiles... 🌟",
+        "Plus qu'un score, une évidence. 🌹",
+        "Aussi parfait qu'un mélange de saveurs maîtrisé ! 🍫",
+        "Votre connexion est cryptée par l'amour. 🔐"
+    ];
+
     setTimeout(() => {
-        // Algorithme basé sur la longueur des noms pour avoir un score stable
-        const baseScore = (nom1.length + nom2.length) * 5;
-        const pourcentageFinal = 65 + (baseScore % 36); // Score entre 65% et 100%
+        // Algorithme de score (entre 60 et 100)
+        const score = 60 + (Math.floor(Math.random() * 41));
+        const messageAleatoire = petitsMots[Math.floor(Math.random() * petitsMots.length)];
 
-        // Message personnalisé selon le score
-        let commentaire = "";
-        if (pourcentageFinal > 90) {
-            commentaire = "L'amour pur ! ❤️";
-        } else if (pourcentageFinal > 75) {
-            commentaire = "Une très forte connexion ! ✨";
-        } else {
-            commentaire = "Un beau duo à cultiver ! Rose 🌹";
-        }
-
-        // Affichage du résultat final
         resultatDiv.innerHTML = `
-            <div style="animation: fadeIn 0.8s ease-in-out;">
-                <h3 style="font-size: 2.5rem; margin: 10px 0;">${pourcentageFinal}%</h3>
-                <p style="font-style: italic;">${commentaire}</p>
+            <div style="animation: fadeIn 1s;">
+                <h3 style="font-size: 2.5rem; color: #D72638;">${score}%</h3>
+                <p style="font-weight: bold;">${messageAleatoire}</p>
             </div>
         `;
+
+        // Si le score est excellent, on lance la pluie de cœurs !
+        if (score >= 75) {
+            lancerPluieDeCoeurs();
+        }
     }, 1500);
 }
+
+// Fonction pour l'animation de pluie de cœurs
+function lancerPluieDeCoeurs() {
+    for (let i = 0; i < 30; i++) {
+        const coeur = document.createElement('div');
+        coeur.innerHTML = "❤️";
+        coeur.className = "animation-coeur";
+        
+        // Position aléatoire
+        coeur.style.left = Math.random() * 100 + "vw";
+        coeur.style.animationDuration = (Math.random() * 3 + 2) + "s"; 
+        
+        document.body.appendChild(coeur);
+
+        // Supprimer le cœur après l'animation
+        setTimeout(() => { coeur.remove(); }, 5000);
+    }
+}
+// On attend que tout le HTML soit chargé par le navigateur
+document.addEventListener('DOMContentLoaded', function() {
+    
+    const citations = [
+        "L'amour ne se compte pas en jours, mais en moments partagés. Que votre complicité soit le moteur de chaque projet. ❤️",
+        "Deux âmes qui se trouvent, c'est comme un code sans erreur : une harmonie parfaite et sans limites. ✨",
+        "Plus précieux qu'un Bitcoin à son sommet, votre lien est le meilleur investissement pour le bonheur. 🔐🌹"
+    ];
+
+    // Sélection de l'élément
+    const display = document.getElementById('quoteDisplay');
+
+    // On vérifie si l'élément existe bien pour éviter les erreurs
+    if (display) {
+        const randomQuote = citations[Math.floor(Math.random() * citations.length)];
+        display.innerText = randomQuote;
+    } else {
+        console.error("L'élément #quoteDisplay est introuvable dans le HTML !");
+    }
+});
+const afficharge=document.getElementById("imgAleato");
+const imgAleat=document.createElement("img");
+const tousImg=["Image1.png", "Image2.png", "Image3.png", "Image4.png"];
+const affiAleat=Math.floor(Math.random()*
+tousImg.length);
+afficharge.src=tousImg[affiAleat];
